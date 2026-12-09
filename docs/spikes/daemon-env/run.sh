@@ -34,9 +34,11 @@ sleep 5s
 dump
 exit'
 # A watchdog: if /exit doesn't end claude, the harness would wait for ever.
-( sleep 180; pkill -f "$work/vth" 2>/dev/null || true ) &
+( sleep 180; pkill -f "$work/vth" || true ) 2>/dev/null &
 watchdog=$!
+disown "$watchdog" # so bash doesn't report it as "Terminated" when stopped
 printf '%s\n' "$script" | scripts/test-env.sh "PE_EXP_ENV=client-$id" "$work/vth" -cols 100 -rows 30 -- claude --settings "$settings" >"$work/screen.txt" 2>&1 || true
+pkill -P "$watchdog" sleep 2>/dev/null || true # its sleep, which kill alone leaves running
 kill "$watchdog" 2>/dev/null || true
 echo "== the new claude: env PE_EXP_ENV=client-$id, hook arg=settings-$id"
 echo "== what the hook saw:"
