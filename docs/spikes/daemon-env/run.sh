@@ -42,7 +42,7 @@ echo "== the new claude: env PE_EXP_ENV=client-$id, hook arg=settings-$id"
 echo "== what the hook saw:"
 cat "$out" 2>/dev/null || echo "(the hook didn't run)"
 echo "== the daemon's last lines:"
-tail -n 6 ~/.claude/daemon.log | cut -c1-160
+{ tail -n 6 ~/.claude/daemon.log || echo "(no daemon log)"; } 2>/dev/null | cut -c1-160
 echo "== the harness's end (exit code, if claude exited):"
 tail -n 4 "$work/screen.txt"
 echo "(files in $work)"

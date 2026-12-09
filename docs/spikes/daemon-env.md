@@ -38,5 +38,6 @@ So a session started normally is set up correctly, and prompt-engine passing the
 
 ## Not done
 
+* `run.sh` checks only a normally started `claude`. The bug's path, `/resume` inside a session attaching to a daemon-hosted background session, was read from the debug logs, `daemon.log` and `ps eww`, not reproduced: a clean result from the script doesn't show that `/resume` is fine.
 * What Claude's "exit handoff" does exactly was not confirmed; only the logs and the processes were read.
 * Proposed, not built: prompt-engine could notice that its prompts never reach its own hook, as in an attached background session, and say so ("this session doesn't run prompt-engine's hook: guidance isn't added"), instead of failing silently.
